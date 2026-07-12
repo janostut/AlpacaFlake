@@ -7,7 +7,7 @@
     let
       lib = nixpkgs.lib;
       systems = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
-      forAllSystems = f: lib.genAttrs systems (system: f nixpkgs.legacyPackages.${system});
+      forAllSystems = f: lib.genAttrs systems (system: f (import nixpkgs { inherit system; config.allowUnfree = true; }));
 
       # Every regular <name>.nix file in ./pypi-packages becomes a python
       # package attribute <name>, built via callPackage so it can depend on
@@ -31,6 +31,9 @@
 
           pythonEnv = python.withPackages (ps: [
             ps.alpaca-py
+            ps.pandas-ta
+            ps.matplotlib
+            ps.plotly # gives somewhat interactive plots in browser, nice for fast candleplots
             # Add further packages for the shell here — from nixpkgs
             # (e.g. ps.ipython, ps.matplotlib) or from ./pypi-packages;
             # both are addressed the same way.
