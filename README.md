@@ -169,4 +169,3 @@ per resolved package, with source URLs and hashes already filled in.
 nix flake update
 nix develop   # rebuilds against the new package set
 ```
-# Alpaca
