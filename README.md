@@ -1,4 +1,4 @@
-# Isolated Python environment
+# Isolated Python environment for Alpaca Markets under NixOS
 
 A Nix flake providing a Python dev shell that mixes packages from nixpkgs with
 packages missing from nixpkgs (e.g. `alpaca-py`), built directly from PyPI.
